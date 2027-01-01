@@ -29,94 +29,95 @@ BILB2001 Yazılım Geliştirme I, 2026–2027 Güz, Karadeniz Teknik Üniversite
 Can Aydın, 453746</p>
 
 <h2>1. Problem ve kapsam</h2>
-<p>NotDefteri, öğrencileri, dersleri ve notları tutan bir konsol programıdır. Bir dersin notu sınav, ödev ve proje gibi parçalardan oluşur ve her parçanın puanı farklı hesaplanır. Program bu puanları ağırlıklarıyla toplar, harf notuna çevirir ve kredilere göre GANO'yu bulur.</p>
-<p>Yönergedeki Z1–Z8 gereksinimlerinin tamamı ve E1–E6 ek maddeleri yapıldı. Veriler bellekte durur, istenirse bir metin dosyasına kaydedilir. Program tek kullanıcı içindir; kayıt silme ve düzeltme yoktur.</p>
+<p>NotDefteri, öğrencileri, dersleri ve notları tutan bir konsol programıdır. Ders notu sınav, ödev ve proje puanlarından oluşur. Program ortalamayı, harf notunu ve GANO'yu hesaplar.</p>
+<p>Z1–Z8 gereksinimlerinin ve E1–E6 ek maddelerinin tamamı yapıldı.</p>
 <table>
 <tr><th>Kural</th><th>Uygulama</th></tr>
 <tr><td>Sınav</td><td>Ham puan aynen alınır.</td></tr>
 <tr><td>Ödev</td><td>Her gecikme günü 10 puan düşürür, puan 0'ın altına inmez.</td></tr>
 <tr><td>Proje</td><td>Rapor × 0,4 + sunum × 0,6</td></tr>
-<tr><td>Ağırlık</td><td>Toplam 100'ü aşarsa not reddedilir, 100'den azsa karnede uyarı çıkar.</td></tr>
+<tr><td>Ağırlık</td><td>Toplam 100'ü aşarsa not reddedilir, 100'den azsa uyarı çıkar.</td></tr>
 <tr><td>GANO</td><td>Harf katsayıları krediyle ağırlıklandırılır. Notu girilmemiş ders sayılmaz.</td></tr>
 </table>
 
 <h2>2. Sınıf diyagramı ve tasarım kararları</h2>
+<h3>Kalıtım ve kompozisyon</h3>
+<p>Kalıtım iki yerde kullanıldı:</p>
+<ul>
+<li><b>Değerlendirmeler.</b> <code>Sinav</code>, <code>Odev</code> ve <code>Proje</code>, soyut <code>Degerlendirme</code> sınıfından türer. Her biri <code>puan()</code> fonksiyonunu kendi kuralıyla yazar. <code>DersKaydi::ortalama()</code> türü bilmeden hepsini tek döngüde toplar.</li>
+<li><b>Hatalar.</b> Hepsi <code>NotDefteriHatasi</code>'ndan türer, menü tek bir <code>catch</code> ile yakalar.</li>
+</ul>
+<p>Diğer ilişkiler kompozisyondur: defterin karneleri, karnenin ders kayıtları, kaydın değerlendirmeleri vardır. Sınıfların tamamı Şekil 1'dedir.</p>
 <figure><img src="sinif-diyagrami.svg" alt="Sınıf diyagramı"><figcaption>Şekil 1. Sınıflar, sahiplik ve kalıtım ilişkileri</figcaption></figure>
-
-<h3>Kalıtım nerede, kompozisyon nerede</h3>
-<p>Kalıtım iki yerde kullanıldı. Birincisi <code>Degerlendirme</code>: sınav, ödev ve proje aynı soruya ("puanın kaç?") farklı cevap verir. <code>puan()</code> saf sanal olduğu için her tür kendi kuralını yazmak zorundadır. <code>DersKaydi::ortalama()</code> hangi türle uğraştığını bilmeden hepsini tek döngüde toplar. Yeni bir tür eklenince ortalama hesabı değişmez.</p>
-<p>İkincisi hata sınıflarıdır. Hepsi <code>NotDefteriHatasi</code>'ndan türediği için menü tek bir <code>catch</code> ile hepsini yakalar.</p>
-<p>Diğer ilişkiler kompozisyondur: defterin karneleri, karnenin ders kayıtları, ders kaydının değerlendirmeleri vardır.</p>
 
 <h3>Sahiplik</h3>
 <table>
 <tr><th>Ne</th><th>Nasıl tutuluyor</th><th>Neden</th></tr>
-<tr><td>Değerlendirme</td><td><code>vector&lt;unique_ptr&lt;Degerlendirme&gt;&gt;</code></td><td>Not yalnız bir ders kaydına aittir. Değerle tutulsaydı türetilmiş kısım dilimlenirdi.</td></tr>
-<tr><td>Ders tanımı</td><td><code>shared_ptr&lt;const DersTanimi&gt;</code></td><td>Aynı dersi alan herkes tek nesneyi paylaşır, <code>const</code> olduğu için kimse değiştiremez.</td></tr>
-<tr><td>Öğrenci, karne</td><td><code>Liste&lt;T&gt;</code></td><td>Defter sahibidir.</td></tr>
+<tr><td>Değerlendirme</td><td><code>vector&lt;unique_ptr&lt;Degerlendirme&gt;&gt;</code></td><td>Not tek bir kayda aittir.</td></tr>
+<tr><td>Ders tanımı</td><td><code>shared_ptr&lt;const DersTanimi&gt;</code></td><td>Dersi alan herkes aynı nesneyi paylaşır.</td></tr>
+<tr><td>Öğrenci, karne</td><td><code>Liste&lt;T&gt;</code></td><td>Sahibi defterdir.</td></tr>
 <tr><td>Karnedeki öğrenci, hash tablosundaki karne</td><td>Ham işaretçi</td><td>Yalnız bakar, silmez.</td></tr>
 </table>
-<p>Ham işaretçi saklamanın güvenli olmasının sebebi <code>Liste&lt;T&gt;</code>'nin düğümlü yapısıdır: yeni eleman eklenince eski düğümler yerinden oynamaz. Karneler <code>std::vector</code>'de tutulsaydı kapasite dolduğunda elemanlar taşınır, hash tablosundaki adresler geçersiz kalırdı.</p>
-<p>Kodda hiç <code>new</code> ve bellek silen <code>delete</code> yoktur. Yıkıcı ve taşıma işlemleri yalnız <code>Liste</code> için yazıldı, diğer sınıflarda derleyicinin ürettikleri yeterlidir.</p>
+<p>Ham işaretçiler güvenlidir, çünkü <code>Liste&lt;T&gt;</code>'ye eleman eklenince eski düğümlerin yeri değişmez. <code>std::vector</code> ise büyürken elemanlarını taşıyabilir.</p>
+<p>Kodda ham <code>new</code> ve bellek silen <code>delete</code> yoktur.</p>
 
 <h3>Hata yönetimi</h3>
-<p>Kurallar sınıfların içindedir. Örneğin 150 puanlık bir <code>Sinav</code> nesnesi kurulamaz, kurucusu <code>GecersizNot</code> fırlatır. Denetimler veri değişmeden önce yapılır, bu yüzden reddedilen bir işlem geride yarım kayıt bırakmaz. Dosyadan yükleme de önce ayrı bir deftere yapılır; dosya bozuksa eldeki veri aynen kalır.</p>
+<p>Kurallar sınıfların içindedir. Örneğin 150 puanlık bir <code>Sinav</code> kurulamaz, <code>GecersizNot</code> fırlatılır. Denetim önce yapılır, bu yüzden reddedilen işlem veriyi bozmaz. Bozuk bir dosya yüklenirse eldeki veri aynen kalır.</p>
 
 <h2>3. Şablon kap ve yineleyici</h2>
-<p><code>Liste&lt;T&gt;</code> tek bağlı bir listedir. Her düğüm bir sonrakine <code>unique_ptr</code> ile sahiptir, listenin kendisi ilk düğümün sahibidir. Son düğümü gösteren <code>son_</code> işaretçisi sayesinde sona ekleme O(1)'dir.</p>
+<p><code>Liste&lt;T&gt;</code> tek bağlı bir listedir. Her düğüm bir sonrakinin sahibidir (<code>unique_ptr</code>). Son düğümü gösteren <code>son_</code> sayesinde sona ekleme O(1)'dir.</p>
 <pre>auto yeniDugum = std::make_unique&lt;Dugum&lt;T&gt;&gt;(std::move(deger));
 Dugum&lt;T&gt;* ham = yeniDugum.get();  // taşımadan önce almak şart</pre>
-<p>Adres, sahiplik taşınmadan önce alınır. Sonra alınsaydı boşalmış bir <code>unique_ptr</code>'den <code>nullptr</code> okunurdu.</p>
-<p>Yineleyici bir düğümü gösterir. <code>*</code> düğümdeki değeri verir, <code>++</code> sonraki düğüme geçer, <code>!=</code> iki konumu karşılaştırır. <code>end()</code> son elemandan sonrasıdır, yani <code>nullptr</code>. Aralık-tabanlı <code>for</code> bu üç işleme çevrilir. <code>const</code> liste için ayrı bir <code>ListeSabitYineleyici</code> vardır ve <code>const T&amp;</code> döndürür.</p>
-<p>İki ayrıntı önemlidir:</p>
+<p>Yineleyicinin üç işlemi vardır: <code>*</code> değeri verir, <code>++</code> sonraki düğüme geçer, <code>!=</code> sona gelinip gelinmediğini gösterir. Aralık-tabanlı <code>for</code> bunları kullanır. <code>const</code> listeler için ayrı bir <code>ListeSabitYineleyici</code> vardır.</p>
+<p>İki işlem elle yazıldı:</p>
 <ul>
-<li><b>Yıkıcı.</b> <code>unique_ptr</code> zinciri kendi hâline bırakılırsa iç içe silinir ve uzun listede çağrı yığını taşar. <code>temizle()</code> düğümleri döngüyle tek tek bırakır. Testlerde bir milyon elemanlı liste kurulup silinir.</li>
-<li><b>Taşıma.</b> Hazır taşıma işlemi <code>son_</code>'u kaynakta eski değeriyle bırakırdı. Bu yüzden taşımadan sonra kaynak elle sıfırlanır.</li>
+<li><b>Yıkıcı.</b> Düğümleri döngüyle tek tek siler. Böylece çok uzun listede çağrı yığını taşmaz.</li>
+<li><b>Taşıma.</b> Kaynak listenin <code>son_</code> işaretçisini ve boyutunu sıfırlar.</li>
 </ul>
 
 <h3>Diğer yapılar</h3>
 <table>
 <tr><th>Yapı</th><th>Kullanıldığı yer</th><th>Maliyet</th></tr>
 <tr><td><code>HashTablosu</code></td><td>Numaradan karneyi bulma</td><td>ortalama O(1)</td></tr>
-<tr><td><code>Obek</code></td><td>Onur listesi: GANO'su en yüksek N öğrenci</td><td>ekleme ve çıkarma O(log n)</td></tr>
-<tr><td><code>AramaAgaci</code></td><td>Soyada göre liste, iç sıra gezinme</td><td>ekleme ortalama O(log n), en kötü O(n)</td></tr>
+<tr><td><code>Obek</code></td><td>Onur listesi</td><td>ekleme ve çıkarma O(log n)</td></tr>
+<tr><td><code>AramaAgaci</code></td><td>Soyada göre alfabetik liste</td><td>ekleme ortalama O(log n), en kötü O(n)</td></tr>
 <tr><td><code>sirala</code>, <code>filtrele</code></td><td>Sıralı sınıf listesi, kalanlar</td><td>O(n²), O(n)</td></tr>
 </table>
-<p>Alfabetik listede Türk alfabesi esas alındı. Baytlar karşılaştırılsaydı "Çelik", "Zengin"den sonra gelirdi. Soyad sırası için <code>Ogrenci</code>'nin kendi operatörlerine dokunulmadı, <code>SoyadaGore</code> adlı küçük bir tipe serbest bir <code>operator&lt;</code> yazıldı.</p>
+<p>Alfabetik liste Türk alfabesine göre sıralanır, yani "Çelik" "Zengin"den önce gelir.</p>
 
 <h2>4. Testler ve bilinen eksikler</h2>
-<p><code>tests/testler.cpp</code> içinde 15 test fonksiyonu var ve <code>ctest</code> ile çalışır. Beklenen değerler programın çıktısından alınmadı, kurallardan ayrıca hesaplandı. Örneğin Ayşe'nin ortalaması: 78 × 0,40 + 80 × 0,20 + 88 × 0,40 = 31,2 + 16 + 35,2 = 82,4.</p>
+<p><code>tests/testler.cpp</code> içinde 15 test fonksiyonu var, <code>ctest</code> ile çalışır. Beklenen değerler kurallardan hesaplandı. Örnek: 78 × 0,40 + 80 × 0,20 + 88 × 0,40 = 82,4.</p>
 <table>
 <tr><th>Konu</th><th>Denenen sınır durumları</th></tr>
-<tr><td>Öğrenci</td><td>8 ve 10 haneli numara, içinde harf olan numara, boş ad</td></tr>
+<tr><td>Öğrenci</td><td>8 ve 10 haneli numara, harf içeren numara, boş ad</td></tr>
 <tr><td>Değerlendirme</td><td>−1 ve 101 puan, 0 ve 101 ağırlık, puanı sıfırlayan gecikme</td></tr>
-<tr><td>Harf notu</td><td>89,99 (BA), 89,99999999 (yuvarlanıp AA), 49,9 (FF)</td></tr>
-<tr><td>Liste</td><td>Boş liste, tek eleman, taşınmış listenin yeniden kullanımı, bir milyon eleman</td></tr>
-<tr><td>GANO</td><td>Hiç dersi olmayan öğrenci, notu girilmemiş ders</td></tr>
-<tr><td>Dosya</td><td>Kaydedip geri yükleme, tırnak içeren ad, boş ve bozuk dosya</td></tr>
+<tr><td>Harf notu</td><td>89,99 (BA), 89,99999999 (AA), 49,9 (FF)</td></tr>
+<tr><td>Liste</td><td>Boş liste, tek eleman, taşınmış liste, bir milyon eleman</td></tr>
+<tr><td>GANO</td><td>Dersi olmayan öğrenci, notu girilmemiş ders</td></tr>
+<tr><td>Dosya</td><td>Kaydedip geri yükleme, boş ve bozuk dosya</td></tr>
 </table>
-<p>Kod Windows'ta g++ 16.2 ile <code>-Wall -Wextra</code> altında uyarısız derlendi. Testler UndefinedBehaviorSanitizer açıkken de geçti. Ayrılan ve bırakılan bellek blokları sayıldı, kalan blok çıkmadı. <span class="bos">İkinci derleyici ve AddressSanitizer sonucu, GitHub Actions çalıştıktan sonra buraya yazılacak.</span></p>
+<p>Kod g++ 16.2 ile <code>-Wall -Wextra</code> altında uyarısız derlendi. Testler UndefinedBehaviorSanitizer ile de geçti, bellek sızıntısı görülmedi. <span class="bos">İkinci derleyici ve AddressSanitizer sonucu, GitHub Actions çalıştıktan sonra buraya yazılacak.</span></p>
 <p>Bilinen eksikler:</p>
 <ul>
 <li>Kayıt silme ve girilmiş notu düzeltme yok.</li>
-<li>Arama ağacı dengelenmiyor; öğrenciler soyad sırasıyla eklenirse listeye dönüşür.</li>
-<li>Ağırlık toplamı 100'den azsa ortalama düşük görünür ve ders GANO'ya bu hâliyle girer. Karnede uyarı yazılır.</li>
+<li>Arama ağacı dengelenmiyor, sıralı eklemede yavaşlar.</li>
+<li>Ağırlık toplamı 100'den azsa ortalama düşük görünür.</li>
 <li>Kayıt dosyasının adı sabit: <code>notdefteri.txt</code>.</li>
 </ul>
 
 <h2>5. İş bölümü</h2>
-<p>Proje tek kişiliktir, ekip yoktur. Teslimden, demo videosundan ve kodun sözlü anlatımından Can Aydın (453746) sorumludur. Kodun ve belgelerin yazımında yapay zekâ kullanıldı, ayrıntısı 6. bölümdedir.</p>
+<p>Proje tek kişiliktir. Teslim Can Aydın'a aittir.</p>
 
 <h2>6. Kaynaklar ve YZ kullanımı</h2>
-<p><code>Ogrenci</code> sınıfının başlangıç iskeletini Can Aydın yazdı. Claude (Claude Code) bu sınıfta iskeletin düzenini sürdürdü; kodun geri kalanını, testleri ve belgeleri de Claude yazdı. Proje seçimi ve kodun sade tutulması isteği öğrenciden geldi. İlk üç satırdaki denetimleri de Claude çalıştırdı.</p>
+<p><code>Ogrenci</code> sınıfının başlangıç iskeletini Can Aydın yazdı. Kodun geri kalanını, testleri ve belgeleri Claude (Claude Code) yazdı; ilk üç satırdaki denetimleri de o çalıştırdı.</p>
 <table>
 <tr><th>Araç</th><th>Ne için, hangi kısımda</th><th>Nasıl doğrulandı</th></tr>
-<tr><td>Claude</td><td><code>include/</code> ve <code>src/</code> altındaki bütün sınıflar, şablonlar ve menü; <code>CMakeLists.txt</code></td><td>g++ ile uyarısız derleme, <code>ctest</code>, her menü seçeneğinin hatalı girişlerle de denenmesi</td></tr>
-<tr><td>Claude</td><td><code>tests/testler.cpp</code></td><td>Beklenen değerler yönergedeki kurallardan hesaplandı; Ayşe Yılmaz'ın karnesi yönergedeki örnek çıktıyla karşılaştırıldı</td></tr>
-<tr><td>Claude</td><td>README, sınıf diyagramı ve bu rapor</td><td>README'deki MSYS2 komutları temiz bir kopyada çalıştırıldı</td></tr>
-<tr><td>Claude</td><td>GitHub Actions derleme dosyası</td><td class="bos">Depo açılınca çalıştırılacak</td></tr>
-<tr><td>Claude</td><td>Kodun öğrenciye anlatılması</td><td class="bos">Öğrenci kodu yedi bölümde dosya dosya çalıştı</td></tr>
+<tr><td>Claude</td><td>Sınıflar, şablonlar ve menü (<code>include/</code>, <code>src/</code>, <code>CMakeLists.txt</code>)</td><td>Uyarısız derleme, <code>ctest</code>, menünün denenmesi</td></tr>
+<tr><td>Claude</td><td>Testler (<code>tests/testler.cpp</code>)</td><td>Yönergedeki kurallar ve örnek karne</td></tr>
+<tr><td>Claude</td><td>README, diyagram ve rapor</td><td>README komutlarının temiz kopyada çalıştırılması</td></tr>
+<tr><td>Claude</td><td>GitHub Actions dosyası</td><td class="bos">Depo açılınca çalıştırılacak</td></tr>
+<tr><td>Claude</td><td>Kodun anlatılması</td><td class="bos">Öğrenci kodu dosya dosya çalıştı</td></tr>
 </table>
-<p>Kaynak: BILB2001 Dönem Projeleri dokümanı, 2026–2027 Güz. Sınıf iskeletlerinde dokümandaki kod örnekleri temel alındı.</p>
+<p>Kaynak: BILB2001 Dönem Projeleri dokümanı, 2026–2027 Güz. Sınıf iskeletlerinde dokümandaki örnekler temel alındı.</p>
 </body>
 </html>
