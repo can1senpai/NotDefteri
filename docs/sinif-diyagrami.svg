@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1110" width="1400" height="1110" font-family="Segoe UI, Arial, sans-serif" font-size="16">
+  <defs>
+    <marker id="ok" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#222" stroke-width="1.6"/></marker>
+    <marker id="kalitim" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L17 9 L1 17 Z" fill="#fff" stroke="#222" stroke-width="1.6"/></marker>
+    <marker id="dolu" viewBox="0 0 24 14" refX="0" refY="7" markerWidth="24" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 7 L12 1 L24 7 L12 13 Z" fill="#222"/></marker>
+    <marker id="bos" viewBox="0 0 24 14" refX="0" refY="7" markerWidth="24" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 7 L12 1 L23 7 L12 13 Z" fill="#fff" stroke="#222" stroke-width="1.5"/></marker>
+    <style>
+      .k{fill:#fff;stroke:#222;stroke-width:1.5}
+      .b{fill:#e6edf5;stroke:#222;stroke-width:1.5}
+      .s{fill:#eef4ea;stroke:#222;stroke-width:1.5}
+      .a{font-weight:600;font-size:18px;text-anchor:middle}
+      .i{font-style:italic}
+      .c{fill:none;stroke:#222;stroke-width:1.5}
+      .d{stroke-dasharray:7 5}
+      .e{font-size:15px;fill:#333}
+    </style>
+  </defs>
+  <rect width="1400" height="1110" fill="#fff"/>
+
+  <!-- bağlantılar -->
+  <path class="c" d="M640 260 V330" marker-start="url(#dolu)" marker-end="url(#ok)"/>
+  <text class="e" x="652" y="306">* karneler</text>
+  <path class="c" d="M840 100 H980" marker-start="url(#dolu)" marker-end="url(#ok)"/>
+  <text class="e" x="880" y="90">* öğrenciler</text>
+  <path class="c" d="M840 220 H920 V570 H980" marker-start="url(#bos)" marker-end="url(#ok)"/>
+  <text class="e" x="930" y="480">* dersler (shared_ptr)</text>
+  <path class="c d" d="M840 390 H1160 V215" marker-end="url(#ok)"/>
+  <text class="e" x="1172" y="310">gözlemci işaretçi</text>
+  <path class="c" d="M640 470 V550" marker-start="url(#dolu)" marker-end="url(#ok)"/>
+  <text class="e" x="652" y="520">* ders kayıtları</text>
+  <path class="c" d="M840 620 H980" marker-start="url(#bos)" marker-end="url(#ok)"/>
+  <text class="e" x="868" y="644">shared_ptr</text>
+  <path class="c" d="M640 710 V780" marker-start="url(#dolu)" marker-end="url(#ok)"/>
+  <text class="e" x="652" y="756">* değerlendirmeler (unique_ptr)</text>
+  <path class="c" d="M410 1000 V972 H640" />
+  <path class="c" d="M870 1000 V972 H640" />
+  <path class="c" d="M640 1000 V942" marker-end="url(#kalitim)"/>
+  <path class="c d" d="M440 150 H390"/>
+  <path class="c d" d="M390 100 V620"/>
+  <path class="c d" d="M390 100 H340" marker-end="url(#ok)"/>
+  <path class="c d" d="M390 290 H340" marker-end="url(#ok)"/>
+  <path class="c d" d="M390 450 H340" marker-end="url(#ok)"/>
+  <path class="c d" d="M390 620 H340" marker-end="url(#ok)"/>
+  <text class="e" x="400" y="302">kullanır</text>
+  <path class="c" d="M1180 880 V830" marker-end="url(#kalitim)"/>
+
+  <!-- NotDefteri -->
+  <rect class="k" x="440" y="40" width="400" height="220"/><rect class="b" x="440" y="40" width="400" height="36"/>
+  <text class="a" x="640" y="64">NotDefteri</text>
+  <text x="454" y="102">+ ogrenciEkle(Ogrenci)</text>
+  <text x="454" y="126">+ dersEkle(kod, ad, kredi)</text>
+  <text x="454" y="150">+ derseKaydet(no, ders) : DersKaydi&amp;</text>
+  <text x="454" y="174">+ karne(no) : const Karne&amp;</text>
+  <text x="454" y="198">+ onurListesi(n), alfabetikListe()</text>
+  <text x="454" y="222">+ dersSonuclari(kod)</text>
+  <text x="454" y="246">+ ornekVeriEkle()</text>
+
+  <!-- Karne -->
+  <rect class="k" x="440" y="330" width="400" height="140"/><rect class="b" x="440" y="330" width="400" height="36"/>
+  <text class="a" x="640" y="354">Karne</text>
+  <text x="454" y="392">− kayitlar_ : Liste&lt;DersKaydi&gt;</text>
+  <text x="454" y="416">+ derseKaydet(ders), kayitBul(kod)</text>
+  <text x="454" y="440">+ gano() : double</text>
+
+  <!-- DersKaydi -->
+  <rect class="k" x="440" y="550" width="400" height="160"/><rect class="b" x="440" y="550" width="400" height="36"/>
+  <text class="a" x="640" y="574">DersKaydi</text>
+  <text x="454" y="612">+ operator+=(unique_ptr&lt;Degerlendirme&gt;)</text>
+  <text x="454" y="636">+ ortalama() : double</text>
+  <text x="454" y="660">+ toplamAgirlik() : double</text>
+  <text x="454" y="684">+ agirlikTamMi() : bool</text>
+
+  <!-- Degerlendirme -->
+  <rect class="k" x="440" y="780" width="400" height="162"/><rect class="b" x="440" y="780" width="400" height="36"/>
+  <text class="a i" x="640" y="804">«soyut» Degerlendirme</text>
+  <text x="454" y="842">− ad_ : string, agirlik_ : double</text>
+  <text class="i" x="454" y="866">+ puan() : double = 0</text>
+  <text class="i" x="454" y="890">+ tur() : string = 0</text>
+  <text class="i" x="454" y="914">+ kaydet(ostream&amp;) = 0, ayrinti()</text>
+
+  <!-- türler -->
+  <rect class="k" x="305" y="1000" width="210" height="80"/><rect class="b" x="305" y="1000" width="210" height="34"/>
+  <text class="a" x="410" y="1023">Sinav</text><text x="317" y="1062">− hamPuan_</text>
+  <rect class="k" x="535" y="1000" width="210" height="80"/><rect class="b" x="535" y="1000" width="210" height="34"/>
+  <text class="a" x="640" y="1023">Odev</text><text x="547" y="1062">− hamPuan_, gecikmeGun_</text>
+  <rect class="k" x="765" y="1000" width="210" height="80"/><rect class="b" x="765" y="1000" width="210" height="34"/>
+  <text class="a" x="870" y="1023">Proje</text><text x="777" y="1062">− rapor_, sunum_</text>
+
+  <!-- Ogrenci -->
+  <rect class="k" x="980" y="40" width="380" height="175"/><rect class="b" x="980" y="40" width="380" height="36"/>
+  <text class="a" x="1170" y="64">Ogrenci</text>
+  <text x="994" y="102">− no_, ad_, soyad_ : string</text>
+  <text x="994" y="126">+ gecerliMi() : bool</text>
+  <text x="994" y="150">+ operator==, operator&lt;=&gt; (numaraya göre)</text>
+  <text x="994" y="174">+ operator&lt;&lt;</text>
+
+  <!-- DersTanimi -->
+  <rect class="k" x="980" y="540" width="380" height="110"/><rect class="b" x="980" y="540" width="380" height="36"/>
+  <text class="a" x="1170" y="564">DersTanimi</text>
+  <text x="994" y="602">+ kod, ad : string</text>
+  <text x="994" y="626">+ kredi : int</text>
+
+  <!-- Hatalar -->
+  <rect class="k" x="1000" y="780" width="360" height="50"/><rect class="b" x="1000" y="780" width="360" height="50"/>
+  <text class="a" x="1180" y="811">NotDefteriHatasi</text>
+  <rect class="k" x="1000" y="880" width="360" height="176"/>
+  <text x="1014" y="908">GecersizNot</text>
+  <text x="1014" y="932">AgirlikHatasi</text>
+  <text x="1014" y="956">OgrenciBulunamadi</text>
+  <text x="1014" y="980">DersBulunamadi</text>
+  <text x="1014" y="1004">KayitHatasi</text>
+  <text x="1014" y="1028">DosyaHatasi</text>
+
+  <!-- Şablonlar -->
+  <rect class="k" x="40" y="40" width="300" height="150"/><rect class="s" x="40" y="40" width="300" height="36"/>
+  <text class="a" x="190" y="64">Liste&lt;T&gt;</text>
+  <text x="54" y="102">− bas_ : unique_ptr&lt;Dugum&lt;T&gt;&gt;</text>
+  <text x="54" y="126">− son_ : Dugum&lt;T&gt;*</text>
+  <text x="54" y="150">+ ekleSona(T) : T&amp;</text>
+  <text x="54" y="174">+ begin(), end()</text>
+  <rect class="k" x="40" y="240" width="300" height="100"/><rect class="s" x="40" y="240" width="300" height="36"/>
+  <text class="a" x="190" y="264">HashTablosu&lt;Deger&gt;</text>
+  <text x="54" y="302">+ ekle(anahtar, deger)</text>
+  <text x="54" y="326">+ bul(anahtar) : const Deger*</text>
+  <rect class="k" x="40" y="400" width="300" height="100"/><rect class="s" x="40" y="400" width="300" height="36"/>
+  <text class="a" x="190" y="424">Obek&lt;T&gt;</text>
+  <text x="54" y="462">+ ekle(T)</text>
+  <text x="54" y="486">+ cikar() : T</text>
+  <rect class="k" x="40" y="570" width="300" height="100"/><rect class="s" x="40" y="570" width="300" height="36"/>
+  <text class="a" x="190" y="594">AramaAgaci&lt;T&gt;</text>
+  <text x="54" y="632">+ ekle(T)</text>
+  <text x="54" y="656">+ icSiraGez(islem)</text>
+
+  <!-- açıklama -->
+  <g class="e">
+    <path class="c" d="M40 770 H100" marker-start="url(#dolu)" marker-end="url(#ok)"/><text x="112" y="775">sahip</text>
+    <path class="c" d="M40 800 H100" marker-start="url(#bos)" marker-end="url(#ok)"/><text x="112" y="805">paylaşır</text>
+    <path class="c d" d="M40 830 H100" marker-end="url(#ok)"/><text x="112" y="835">kullanır / yalnız bakar</text>
+    <path class="c" d="M40 860 H100" marker-end="url(#kalitim)"/><text x="112" y="865">kalıtım</text>
+  </g>
+</svg>
