@@ -26,7 +26,7 @@
 <h1>NotDefteri</h1>
 <p>Öğrenci Not Yönetim Sistemi, proje raporu<br>
 BILB2001 Yazılım Geliştirme I, 2026–2027 Güz, Karadeniz Teknik Üniversitesi<br>
-Can Aydın, 453746</p>
+Can Aydın, 453746<br>Kaynak kod: github.com/can1senpai/NotDefteri</p>
 
 <h2>1. Problem ve kapsam</h2>
 <p>NotDefteri, öğrencileri, dersleri ve notları tutan bir konsol programıdır. Ders notu sınav, ödev ve proje puanlarından oluşur. Program ortalamayı, harf notunu ve GANO'yu hesaplar.</p>
@@ -96,7 +96,7 @@ Dugum&lt;T&gt;* ham = yeniDugum.get();  // taşımadan önce almak şart</pre>
 <tr><td>GANO</td><td>Dersi olmayan öğrenci, notu girilmemiş ders</td></tr>
 <tr><td>Dosya</td><td>Kaydedip geri yükleme, boş ve bozuk dosya</td></tr>
 </table>
-<p>Kod g++ 16.2 ile <code>-Wall -Wextra</code> altında uyarısız derlendi. Testler UndefinedBehaviorSanitizer ile de geçti, bellek sızıntısı görülmedi. <span class="bos">İkinci derleyici ve AddressSanitizer sonucu, GitHub Actions çalıştıktan sonra buraya yazılacak.</span></p>
+<p>Kod g++ 16.2 ile <code>-Wall -Wextra</code> altında uyarısız derlendi. Testler UndefinedBehaviorSanitizer ile de geçti, bellek sızıntısı görülmedi. GitHub Actions üzerinde g++, clang++ ve MSVC ile de derlendi, testler üçünde de geçti. Linux'taki g++ ve clang++ derlemelerinde AddressSanitizer açıktı, hata bulunmadı.</p>
 <p>Bilinen eksikler:</p>
 <ul>
 <li>Kayıt silme ve girilmiş notu düzeltme yok.</li>
@@ -115,8 +115,8 @@ Dugum&lt;T&gt;* ham = yeniDugum.get();  // taşımadan önce almak şart</pre>
 <tr><td>Claude</td><td>Sınıflar, şablonlar ve menü (<code>include/</code>, <code>src/</code>, <code>CMakeLists.txt</code>)</td><td>Uyarısız derleme, <code>ctest</code>, menünün denenmesi</td></tr>
 <tr><td>Claude</td><td>Testler (<code>tests/testler.cpp</code>)</td><td>Yönergedeki kurallar ve örnek karne</td></tr>
 <tr><td>Claude</td><td>README, diyagram ve rapor</td><td>README komutlarının temiz kopyada çalıştırılması</td></tr>
-<tr><td>Claude</td><td>GitHub Actions dosyası</td><td class="bos">Depo açılınca çalıştırılacak</td></tr>
-<tr><td>Claude</td><td>Kodun anlatılması</td><td class="bos">Öğrenci kodu dosya dosya çalıştı</td></tr>
+<tr><td>Claude</td><td>GitHub Actions dosyası</td><td>Üç derleyicide de derleme ve testler geçti</td></tr>
+<tr><td>Claude</td><td>Kodun anlatılması</td><td>–</td></tr>
 </table>
 <p>Kaynak: BILB2001 Dönem Projeleri dokümanı, 2026–2027 Güz. Sınıf iskeletlerinde dokümandaki örnekler temel alındı.</p>
 </body>
