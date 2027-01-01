@@ -6,7 +6,7 @@ KTÜ Bilgisayar Bilimleri, BILB2001 Yazılım Geliştirme I dönem projesi (Proj
 
 **Hazırlayan:** Can Aydın, 453746. Proje tek kişilik.
 
-Kodun yazımında Claude kullanıldı. Hangi kısımda nasıl kullanıldığı `docs/rapor.pdf` dosyasının 6. bölümünde.
+Kodun yazımında Claude kullanıldı. 
 
 ## Nasıl çalıştırılır?
 
