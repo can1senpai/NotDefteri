@@ -1,20 +1,35 @@
 # NotDefteri
 
-Öğrenci not yönetim sistemi. KTÜ Bilgisayar Bilimleri, BILB2001 Yazılım Geliştirme I dönem projesi (Proje 1).
+Öğrencilerin derslerini ve notlarını tutan küçük bir konsol programı. Sınav, ödev ve proje notlarını girersin; program ortalamayı, harf notunu ve GANO'yu hesaplayıp karneyi yazar.
 
-Dersleri, öğrencileri ve notları tutan bir konsol programı. Sınav, ödev ve proje notlarını kendi kurallarıyla puanlar; ağırlıklı ortalamayı, harf notunu ve GANO'yu hesaplar.
+KTÜ Bilgisayar Bilimleri, BILB2001 Yazılım Geliştirme I dönem projesi (Proje 1).
 
-## Hazırlayan
+**Hazırlayan:** Can Aydın, 453746. Proje tek kişilik.
 
-Can Aydın, 453746 (tek kişilik proje)
+Kodun yazımında Claude kullanıldı. Hangi kısımda nasıl kullanıldığı `docs/rapor.pdf` dosyasının 6. bölümünde.
 
-Kodun yazımında Claude kullanıldı, ayrıntısı `docs/rapor.pdf` bölüm 6'da.
+## Nasıl çalıştırılır?
 
-Demo videosu: _bağlantı eklenecek_
+C++20 destekleyen bir derleyici ve CMake 3.20 ya da üstü gerekiyor.
 
-## Derleme ve çalıştırma
+**Windows (MSYS2, g++)**, PowerShell'de:
 
-C++20 destekli bir derleyici ve CMake 3.20+ gerekir.
+```
+$env:Path += ";C:\msys64\usr\bin"
+cmake -S . -B build -G "MSYS Makefiles"
+cmake --build build
+.\build\uygulama.exe
+```
+
+Projeyi `C:\projeler\NotDefteri` gibi kısa bir yola koy. Yol çok uzun olunca Windows derlemede hata veriyor.
+
+**Windows (Visual Studio 2022)**
+
+```
+cmake -S . -B build
+cmake --build build
+.\build\Debug\uygulama.exe
+```
 
 **macOS / Linux**
 
@@ -22,33 +37,11 @@ C++20 destekli bir derleyici ve CMake 3.20+ gerekir.
 cmake -S . -B build
 cmake --build build
 ./build/uygulama
-ctest --test-dir build --output-on-failure
 ```
 
-**Windows, Visual Studio 2022**
+## İlk deneme
 
-```
-cmake -S . -B build
-cmake --build build
-.\build\Debug\uygulama.exe
-ctest --test-dir build -C Debug --output-on-failure
-```
-
-**Windows, MSYS2 (g++), PowerShell**
-
-```
-$env:Path += ";C:\msys64\usr\bin"
-cmake -S . -B build -G "MSYS Makefiles"
-cmake --build build
-.\build\uygulama.exe
-ctest --test-dir build --output-on-failure
-```
-
-Projeyi kısa bir klasör yoluna koyun (ör. `C:\projeler\NotDefteri`). Çok uzun yollarda Windows'un yol sınırı derlemeyi bozuyor.
-
-## Örnek veri
-
-Menüden 7'yi seçince 5 öğrenci, 3 ders ve notları yüklenir. Sonra 5'i seçip `202612345` yazınca:
+Elle veri girmeden denemek için menüden **7**'yi seç. Beş öğrenci, üç ders ve notları yüklenir. Sonra **5**'i seçip `202612345` yaz, Ayşe'nin karnesi gelir:
 
 ```
 --- Karne: Ayşe Yılmaz (202612345) ---
@@ -60,23 +53,37 @@ BILB2001 Yazılım Geliştirme I (5 kredi)
 GANO: 3.00
 ```
 
-## Kurallar
+Yanlış bir şey yazarsan program kapanmaz, neyin yanlış olduğunu söyleyip menüye döner.
 
-- Ödevde her gecikme günü 10 puan düşürür, puan sıfırın altına inmez.
-- Proje puanı raporun %40'ı ile sunumun %60'ının toplamıdır.
-- Bir dersteki ağırlıkların toplamı 100'ü aşamaz. 100'den azsa karnede uyarı çıkar.
-- Notu girilmemiş ders GANO'ya katılmaz.
-- FD ve FF alanlar "kalanlar" listesine girer.
+## Notlar nasıl hesaplanıyor?
+
+- Ödev geç teslim edildiyse her gün için 10 puan düşer. Puan sıfırın altına inmez.
+- Projede raporun payı %40, sunumun payı %60.
+- Bir dersteki ağırlıkların toplamı 100'ü geçemez. 100'den azsa karnede uyarı çıkar.
+- Henüz notu girilmemiş ders GANO'yu etkilemez.
+- FD ve FF alanlar kalmış sayılır.
+
+## Testler
+
+Derledikten sonra:
+
+```
+ctest --test-dir build --output-on-failure
+```
+
+Visual Studio kullanıyorsan komuta `-C Debug` ekle.
 
 ## Ek puan maddeleri
 
-| Madde | Nerede | Menü |
-|---|---|---|
-| E1 Onur listesi (öbek) | `include/obek.hpp` | 10 |
-| E2 Alfabetik liste (ikili arama ağacı) | `include/arama_agaci.hpp` | 9 |
-| E3 Numaraya göre arama (hash tablosu) | `include/hash_tablosu.hpp` | 4, 5 |
-| E4 Hata sınıfları | `include/hatalar.hpp` | hepsi |
-| E5 Sıralı liste, kalanlar, histogram | `include/algoritmalar.hpp`, `src/raporlar.cpp` | 11 |
-| E6 Dosyaya kaydetme ve yükleme | `src/dosya.cpp` | 12, 13 |
+Altı maddenin hepsi yapıldı:
 
-Kayıt dosyası, programın çalıştığı klasördeki `notdefteri.txt` dosyasıdır.
+| Madde | Menüde | Kod |
+|---|---|---|
+| E1 Onur listesi (öbek) | 10 | `include/obek.hpp` |
+| E2 Alfabetik liste (ikili arama ağacı) | 9 | `include/arama_agaci.hpp` |
+| E3 Numarayla hızlı arama (hash tablosu) | 4, 5 | `include/hash_tablosu.hpp` |
+| E4 Hata sınıfları | hepsi | `include/hatalar.hpp` |
+| E5 Sıralı liste, kalanlar, histogram | 11 | `include/algoritmalar.hpp`, `src/raporlar.cpp` |
+| E6 Dosyaya kaydetme ve yükleme | 12, 13 | `src/dosya.cpp` |
+
+Kaydettiğin veriler, programı çalıştırdığın klasörde `notdefteri.txt` adıyla durur.
